@@ -1,0 +1,7 @@
+﻿result
+result-*
+/secrets/
+*.key
+*.pem
+.env
+.netrc
