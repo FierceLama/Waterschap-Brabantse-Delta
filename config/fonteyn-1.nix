@@ -27,6 +27,14 @@ in
     extraArgs = [ "--oidc-scopes=openid,profile,email,groups" ];
   };
 
+  # The eval gate runs `nix eval` inside the service. Its DynamicUser has home
+  # `/`, which ProtectSystem=strict keeps read-only, so nix fails to create
+  # /.cache/nix. Give it a writable HOME/cache in the service's StateDirectory.
+  systemd.services.sextant.environment = {
+    HOME = "/var/lib/sextant";
+    XDG_CACHE_HOME = "/var/lib/sextant/.cache";
+  };
+
   services.nginx = {
     enable = true;
     recommendedProxySettings = true;
